@@ -11,8 +11,12 @@ RUN set -e; \
     offset=$(python3 -c "import struct;d=open('/app.AppImage','rb').read(64);sh,=struct.unpack_from('<Q',d,0x28);es,n=struct.unpack_from('<HH',d,0x3A);print(sh+es*n)"); \
     unsquashfs -q -o "$offset" -d /ms /app.AppImage >/dev/null; \
     rm /app.AppImage
-RUN curl -fsSL -o /fiati.zip https://github.com/eduardomourar/fiati/releases/download/v0.301/fiat-v0.301.zip \
-    && unzip -q -j /fiati.zip fiati-regular.otf -d /fiati
+# Fiati v0.4.1 is the installed font. v0.301, whose zero-width glyphs MuseScore 3.7+
+# does not draw, is kept for the outdated-font scenario.
+RUN curl -fsSL -o /fiati.zip https://github.com/eduardomourar/fiati/releases/download/v0.4.1/fiati-0.401.zip \
+    && unzip -q -j /fiati.zip fiati-0.401/fiati-regular.otf -d /fiati \
+    && curl -fsSL -o /fiati-original.zip https://github.com/eduardomourar/fiati/releases/download/v0.301/fiat-v0.301.zip \
+    && unzip -q -j /fiati-original.zip fiati-regular.otf -d /fiati-original
 
 FROM --platform=linux/amd64 ubuntu:20.04
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
@@ -25,5 +29,6 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
     >/dev/null && rm -rf /var/lib/apt/lists/*
 COPY --from=extract /ms /opt/ms
 COPY --from=extract /fiati/fiati-regular.otf /usr/local/share/fonts/fiati-regular.otf
+COPY --from=extract /fiati-original/fiati-regular.otf /opt/fiati-original.otf
 RUN fc-cache -f
 WORKDIR /work
