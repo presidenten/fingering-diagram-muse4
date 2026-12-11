@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.7.2](https://github.com/presidenten/fingering-diagram-muse4/compare/v1.7.3...v1.7.2) (2026-12-11)
+
+
+### Features
+
+* add plugin manager title, category and thumbnail for MuseScore 4 ([eda31b4](https://github.com/presidenten/fingering-diagram-muse4/commit/eda31b42a1c441da796156a53d165c232c22a409))
+* package the plugin folder with its thumbnail in the release zip ([eda31b4](https://github.com/presidenten/fingering-diagram-muse4/commit/eda31b42a1c441da796156a53d165c232c22a409))
+* support MuseScore 4 ([eda31b4](https://github.com/presidenten/fingering-diagram-muse4/commit/eda31b42a1c441da796156a53d165c232c22a409))
+* use fingering element by default ([#25](https://github.com/presidenten/fingering-diagram-muse4/issues/25)) ([9f4a44f](https://github.com/presidenten/fingering-diagram-muse4/commit/9f4a44f600d43cee7be13dcc2d487f22c12c2623))
+* warn when a Fiati font MuseScore 3.7+ cannot draw is detected ([eda31b4](https://github.com/presidenten/fingering-diagram-muse4/commit/eda31b42a1c441da796156a53d165c232c22a409))
+
+
+### Bug Fixes
+
+* fall back to the MIDI program when a part has no instrument id ([eda31b4](https://github.com/presidenten/fingering-diagram-muse4/commit/eda31b42a1c441da796156a53d165c232c22a409))
+* give G, B♭ and D xaphoons their own fingerings in MuseScore 4 ([eda31b4](https://github.com/presidenten/fingering-diagram-muse4/commit/eda31b42a1c441da796156a53d165c232c22a409))
+* match staves to the right instrument when a part has more than one staff ([eda31b4](https://github.com/presidenten/fingering-diagram-muse4/commit/eda31b42a1c441da796156a53d165c232c22a409))
+* minor formatting issue ([#30](https://github.com/presidenten/fingering-diagram-muse4/issues/30)) ([e3e8da9](https://github.com/presidenten/fingering-diagram-muse4/commit/e3e8da94b6f6903d5824723c1fb5454bda1026c9))
+* roll back the score change if rendering fails ([771f179](https://github.com/presidenten/fingering-diagram-muse4/commit/771f17910aa98b9be485d6f032efa06988c7d010))
+* support older version of qt quick ([#28](https://github.com/presidenten/fingering-diagram-muse4/issues/28)) ([3430cc1](https://github.com/presidenten/fingering-diagram-muse4/commit/3430cc1db87d8c5f93ed1902c9dfcc23065b024f))
+* update copyright year to 2023 ([#33](https://github.com/presidenten/fingering-diagram-muse4/issues/33)) ([027a287](https://github.com/presidenten/fingering-diagram-muse4/commit/027a287cab70822c9940b7190b3060d7331a7914))
+
+
+### Miscellaneous Chores
+
+* release 1.7.2 ([ca6d41d](https://github.com/presidenten/fingering-diagram-muse4/commit/ca6d41d8c1c37308a2880affdc1e82aa2989844c))
+
 ## [1.7.3](https://github.com/eduardomourar/fingering-diagram/compare/v1.7.2...v1.7.3) (2023-04-01)
 
 
